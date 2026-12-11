@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build & Bundle Output (generated via npm run compile)
+dist/
+out/
+
+# Packaged VS Code / Open VSX Extensions
+*.vsix
+
+# Local Caches, Scratch Scripts & Logs
+.vscode/.codepulse-cache.json
+.vscode/.codepulse-context.md
+.vscode-test/
+*-inspect.cjs
+*-test.cjs
+*.log
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

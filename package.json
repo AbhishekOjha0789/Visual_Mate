@@ -1,0 +1,158 @@
+{
+  "name": "codepulse-viz",
+  "displayName": "CodePulse Viz",
+  "description": "Real-time, multi-zoom architectural and logical visualizer with deterministic AST parsing and AI co-developer annotations.",
+  "version": "0.1.0",
+  "publisher": "abhishekojha",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codepulse-viz/codepulse-viz.git"
+  },
+  "keywords": [
+    "architecture",
+    "visualizer",
+    "ast",
+    "tree-sitter",
+    "react-flow",
+    "elkjs",
+    "fastapi",
+    "langgraph",
+    "jetpack-compose",
+    "react",
+    "ai-context"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codepulse.openVisualizer",
+        "title": "CodePulse: Open Live Architecture Visualizer"
+      },
+      {
+        "command": "codepulse.focusCurrentFile",
+        "title": "CodePulse: Zoom to Active File"
+      },
+      {
+        "command": "codepulse.clearCache",
+        "title": "CodePulse: Clear AI Annotation Cache"
+      },
+      {
+        "command": "codepulse.copyAiContext",
+        "title": "CodePulse: Copy AI Architecture Context"
+      }
+    ],
+    "configuration": {
+      "title": "CodePulse Viz",
+      "properties": {
+        "codepulse.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for Gemini (or Bearer token when using an OpenAI-compatible provider)."
+        },
+        "codepulse.geminiModel": {
+          "type": "string",
+          "default": "gemini-3.5-flash-lite",
+          "description": "Model identifier used for AST node enrichment (e.g. gemini-3.5-flash-lite or llama3.2)."
+        },
+        "codepulse.provider": {
+          "type": "string",
+          "enum": [
+            "gemini",
+            "openai-compatible"
+          ],
+          "default": "gemini",
+          "description": "LLM provider backend used for batched AI co-developer annotations."
+        },
+        "codepulse.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434/v1",
+          "description": "Base URL for OpenAI-compatible endpoints (Ollama, Groq, OpenRouter, vLLM)."
+        },
+        "codepulse.aiTriggerMode": {
+          "type": "string",
+          "enum": [
+            "on-demand",
+            "active-file-only",
+            "all-visible"
+          ],
+          "default": "on-demand",
+          "description": "Quota-safe enrichment mode: run AI only when Analyze is clicked (on-demand), on active file open/save, or for all visible graph nodes."
+        },
+        "codepulse.maxRequestsPerMinute": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Hard sliding-window rate limit (requests per 60 seconds) enforced across all AI enrichment calls."
+        },
+        "codepulse.ignoreGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/.venv/**",
+            "**/venv/**",
+            "**/__pycache__/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/.next/**"
+          ],
+          "description": "Glob patterns excluded from AST parsing and architectural graph construction."
+        },
+        "codepulse.autoFollowActiveEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically highlight and follow the active editor file and cursor symbol in the visualizer."
+        },
+        "codepulse.syncAiContextFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically sync .vscode/.codepulse-context.md whenever the architecture graph rebuilds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "node esbuild.js --production",
+    "install:local": "npx --yes @vscode/vsce package --allow-missing-repository -o codepulse-viz.vsix && antigravity --install-extension codepulse-viz.vsix"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.4.4",
+    "elkjs": "^0.9.3",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.24.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3"
+  }
+}
