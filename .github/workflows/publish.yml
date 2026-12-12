@@ -32,5 +32,7 @@ jobs:
         run: npx --yes @vscode/vsce publish --oidc --packagePath codepulse-viz.vsix
 
       - name: Publish to Open VSX Registry
-        if: ${{ secrets.OPEN_VSX_TOKEN != '' }}
-        run: npx --yes ovsx publish codepulse-viz.vsix -p ${{ secrets.OPEN_VSX_TOKEN }}
+        env:
+          OPEN_VSX_TOKEN: ${{ secrets.OPEN_VSX_TOKEN }}
+        if: env.OPEN_VSX_TOKEN != ''
+        run: npx --yes ovsx publish codepulse-viz.vsix -p "$OPEN_VSX_TOKEN"
