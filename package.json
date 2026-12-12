@@ -2,13 +2,17 @@
   "name": "codepulse-viz",
   "displayName": "CodePulse Viz",
   "description": "Real-time, multi-zoom architectural and logical visualizer with deterministic AST parsing and AI co-developer annotations.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "abhishekojha",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codepulse-viz/codepulse-viz.git"
+    "url": "https://github.com/AbhishekOjha0789/Visual_Mate.git"
+  },
+  "homepage": "https://github.com/AbhishekOjha0789/Visual_Mate#readme",
+  "bugs": {
+    "url": "https://github.com/AbhishekOjha0789/Visual_Mate/issues"
   },
   "keywords": [
     "architecture",
