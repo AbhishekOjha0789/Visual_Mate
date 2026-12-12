@@ -1,0 +1,36 @@
+name: Publish Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run compile
+
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package -o codepulse-viz.vsix
+
+      - name: Publish to Visual Studio Marketplace (OIDC)
+        run: npx --yes @vscode/vsce publish --oidc --packagePath codepulse-viz.vsix
+
+      - name: Publish to Open VSX Registry
+        if: ${{ secrets.OPEN_VSX_TOKEN != '' }}
+        run: npx --yes ovsx publish codepulse-viz.vsix -p ${{ secrets.OPEN_VSX_TOKEN }}
